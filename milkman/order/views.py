@@ -42,8 +42,8 @@ class AnalyticsAPIView(APIView):
     def get(self, request):
         total_revenue = Order.objects.filter(status='Delivered').aggregate(Sum('total_amount'))['total_amount__sum'] or 0
         total_orders = Order.objects.count()
-        from accounts.models import User
-        total_customers = User.objects.filter(role='customer').count()
+        from customer.models import Customer
+        total_customers = Customer.objects.count()
         from subscription.models import Subscription
         total_subscriptions = Subscription.objects.filter(is_active=True).count()
 

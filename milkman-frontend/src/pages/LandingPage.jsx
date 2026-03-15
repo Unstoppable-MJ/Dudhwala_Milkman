@@ -7,28 +7,41 @@ const LandingPage = () => {
   return (
     <div className="space-y-24 pb-24">
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-between overflow-hidden rounded-[40px] bg-slate-900 mx-auto max-w-7xl mt-4">
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent z-10"></div>
-          {/* Background image mockup style */}
-          <div className="absolute right-0 top-0 h-full w-1/2 bg-brand-secondary/10 blur-[120px] rounded-full"></div>
+      <section className="relative min-h-[75vh] py-20 flex items-center justify-between overflow-hidden rounded-[32px] mx-auto max-w-7xl mt-4 bg-[linear-gradient(135deg,#FEEAC9_0%,#FFCDC9_40%,#FDACAC_100%)] shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-white/20">
+
+        {/* Advanced Decorative Elements */}
+        <div className="absolute inset-0 z-0">
+          {/* Main Radial Glow */}
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(255,255,255,0.35)_0%,transparent_70%)] opacity-80"></div>
+
+          {/* Soft Blob Right */}
+          <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-[#FDACAC] opacity-10 blur-[100px] rounded-full"></div>
+
+          {/* Creamy Overlay */}
+          <div className="absolute inset-0 bg-white/5 backdrop-blur-[1px]"></div>
         </div>
 
-        <div className="relative z-20 px-12 sm:px-20 max-w-2xl space-y-8 animate-fade-in">
-          <Badge variant="glass" className="py-1 px-4 text-white">🥛 Pure & Fresh Since 2024</Badge>
-          <h1 className="text-6xl sm:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
-            Better Quality <br />
-            <span className="text-brand-secondary">Better Life.</span>
-          </h1>
-          <p className="text-slate-300 text-lg sm:text-xl font-medium leading-relaxed">
-            Fresh milk and farm-to-table products delivered to your doorstep every morning. Start your subscription today.
-          </p>
-          <div className="flex gap-4">
+        <div className="relative z-20 px-12 sm:px-24 max-w-2xl space-y-10 animate-fade-in">
+          <Badge variant="glass" className="py-1.5 px-6 text-[#FD7979] bg-white/50 border-[#FD7979]/20 shadow-sm backdrop-blur-md">
+            🥛 Pure & Fresh Since 2024
+          </Badge>
+
+          <div className="space-y-4">
+            <h1 className="text-6xl sm:text-8xl font-black text-[#FD7979] leading-[1.05] tracking-tight">
+              Freshness, <br />
+              <span className="text-[#FDACAC] drop-shadow-sm">Delivered.</span>
+            </h1>
+            <p className="text-slate-700/80 text-xl sm:text-2xl font-medium leading-relaxed max-w-xl">
+              Experience the creamy, farm-fresh goodness delivered right to your doorstep every dawn.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-5 pt-4">
             <Link to="/shop">
-              <Button size="lg" className="rounded-2xl">Shop Now</Button>
+              <Button size="lg" className="rounded-2xl px-10 shadow-coral">Shop Now</Button>
             </Link>
             <Link to="/login">
-              <Button variant="glass" size="lg" className="rounded-2xl">Subscribe</Button>
+              <Button variant="glass" size="lg" className="rounded-2xl px-10">Subscribe</Button>
             </Link>
           </div>
         </div>

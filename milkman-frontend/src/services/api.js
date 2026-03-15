@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://127.0.0.1:8000';
+const API_BASE_URL = 'http://127.0.0.1:8002';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -41,6 +41,9 @@ export const authService = {
   logout: () => {
     localStorage.clear();
     window.location.href = '/login';
+  },
+  register: async (username, email, password, phone, address) => {
+    return await api.post('/accounts/register/', { username, email, password, phone, address });
   },
   getRole: () => localStorage.getItem('user_role'),
   isAdmin: () => localStorage.getItem('user_role') === 'admin',

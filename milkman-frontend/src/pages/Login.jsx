@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { authService } from '../services/api';
 import Button from '../components/Button';
 import Input from '../components/Input';
@@ -140,9 +140,9 @@ const Login = () => {
 
           <p className="text-center text-slate-500 text-sm">
             Don't have an account?{' '}
-            <button className="text-brand-primary font-bold hover:text-blue-700 transition-colors">
+            <Link to="/register" className="text-brand-primary font-bold hover:text-blue-700 transition-colors">
               Create one now
-            </button>
+            </Link>
           </p>
         </div>
       </div>

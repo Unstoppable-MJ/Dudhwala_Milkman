@@ -4,11 +4,11 @@ import { twMerge } from 'tailwind-merge';
 
 const Button = ({ className, variant = 'primary', size = 'md', children, ...props }) => {
   const variants = {
-    primary: 'bg-brand-primary text-white hover:bg-blue-700 shadow-blue-200',
-    secondary: 'bg-brand-secondary text-white hover:bg-green-700 shadow-green-200',
-    outline: 'border-2 border-slate-200 text-slate-700 hover:bg-slate-50',
-    ghost: 'text-slate-600 hover:bg-slate-100',
-    glass: 'bg-white/40 backdrop-blur-md border border-white/30 text-slate-800 hover:bg-white/60',
+    primary: 'bg-[#FD7979] text-white hover:bg-[#FDACAC] shadow-coral/20',
+    secondary: 'bg-[#FDACAC] text-white hover:bg-[#FD7979] shadow-coral/10',
+    outline: 'border-2 border-[#FFCDC9] text-slate-700 hover:bg-[#FEEAC9]',
+    ghost: 'text-slate-600 hover:bg-[#FFCDC9]/30',
+    glass: 'bg-white/40 backdrop-blur-md border border-white/30 text-[#FD7979] hover:bg-white/60',
   };
 
   const sizes = {

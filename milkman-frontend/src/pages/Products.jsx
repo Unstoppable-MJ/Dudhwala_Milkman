@@ -12,7 +12,7 @@ const Products = () => {
   const [showModal, setShowModal] = useState(false);
   const [currentProduct, setCurrentProduct] = useState(null);
   const [formData, setFormData] = useState({
-    name: '', price: '', stock: '', category: '', discount_percent: 0, description: ''
+    name: '', price: '', stock: '', category: '', discount_percent: 0, description: '', image: null
   });
 
   const fetchData = async () => {
@@ -36,7 +36,8 @@ const Products = () => {
     setCurrentProduct(product);
     setFormData({
       ...product,
-      category: product.category || ''
+      category: product.category || '',
+      image: null // Reset file input
     });
     setShowModal(true);
   };
@@ -51,18 +52,28 @@ const Products = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const payload = {
-        ...formData,
-        price: parseFloat(formData.price) || 0,
-        stock: parseInt(formData.stock, 10) || 0,
-        category: parseInt(formData.category, 10) || null,
-        discount_percent: parseInt(formData.discount_percent, 10) || 0,
+      const form = new FormData();
+      form.append('name', formData.name);
+      form.append('price', parseFloat(formData.price) || 0);
+      form.append('stock', parseInt(formData.stock, 10) || 0);
+      form.append('category', parseInt(formData.category, 10) || '');
+      form.append('discount_percent', parseInt(formData.discount_percent, 10) || 0);
+      form.append('description', formData.description || '');
+
+      if (formData.image instanceof File) {
+        form.append('image', formData.image);
+      }
+
+      const config = {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
       };
 
       if (currentProduct) {
-        await api.put(`/product/${currentProduct.id}/`, payload);
+        await api.put(`/product/${currentProduct.id}/`, form, config);
       } else {
-        await api.post('/product/', payload);
+        await api.post('/product/', form, config);
       }
       setShowModal(false);
       fetchData();
@@ -77,7 +88,7 @@ const Products = () => {
         <h1 className="text-3xl font-extrabold text-slate-900">Manage Products</h1>
         <Button onClick={() => {
           setCurrentProduct(null);
-          setFormData({ name: '', price: '', stock: '', category: '', discount_percent: 0, description: '' });
+          setFormData({ name: '', price: '', stock: '', category: '', discount_percent: 0, description: '', image: null });
           setShowModal(true);
         }}>
           + Add New Product
@@ -100,8 +111,15 @@ const Products = () => {
               <tr key={p.id} className="hover:bg-slate-50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center text-xl">
-                      {p.image ? <img src={p.image} className="w-full h-full object-cover" /> : '🥛'}
+                    <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden border border-slate-200">
+                      <img
+                        src={p.image || `https://source.unsplash.com/300x300/?${p.name}`}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://via.placeholder.com/300x300?text=Product';
+                        }}
+                      />
                     </div>
                     <span className="font-bold text-slate-800">{p.name}</span>
                   </div>
@@ -159,6 +177,19 @@ const Products = () => {
                 <Input label="Discount %" type="number" value={formData.discount_percent || ''} onChange={e => setFormData({ ...formData, discount_percent: e.target.value })} />
               </div>
               <Input label="Description" value={formData.description || ''} onChange={e => setFormData({ ...formData, description: e.target.value })} />
+
+              <div className="w-full space-y-1.5">
+                <label className="text-sm font-medium text-slate-700 ml-1">Product Image</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white/50 backdrop-blur-sm transition-all duration-200"
+                  onChange={e => setFormData({ ...formData, image: e.target.files[0] })}
+                />
+                {currentProduct && !formData.image && p.image && (
+                  <p className="text-xs text-slate-500 ml-1">Current image: {p.image.split('/').pop()}</p>
+                )}
+              </div>
 
               <div className="pt-4 flex gap-3">
                 <Button type="submit" className="flex-1">Save Product</Button>

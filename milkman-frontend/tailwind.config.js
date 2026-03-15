@@ -7,11 +7,25 @@ export default {
   theme: {
     extend: {
       colors: {
+        pastel: {
+          cream: "#FEEAC9",
+          peach: "#FFCDC9",
+          coral: {
+            light: "#FDACAC",
+            DEFAULT: "#FD7979",
+          }
+        },
+        analytics: {
+          coral: '#FF8F8F',
+          cream: '#FFF1CB',
+          blue: '#C2E2FA',
+          purple: '#B7A3E3',
+        },
         brand: {
-          primary: "#2563eb",
-          secondary: "#059669",
+          primary: "#FD7979", // Warm Coral Red
+          secondary: "#FDACAC", // Light Coral
           accent: "#f59e0b",
-          surface: "#f7fafc",
+          surface: "#FEEAC9", // Light Cream
           glass: "rgba(255, 255, 255, 0.6)",
         },
         state: {
@@ -27,8 +41,9 @@ export default {
       },
       boxShadow: {
         'soft': '0 6px 20px rgba(0, 0, 0, 0.06)',
-        'premium': '0 10px 30px rgba(0, 0, 0, 0.08)',
+        'premium': '0 10px 30px rgba(253, 172, 172, 0.15)', // Subtle coral tint
         'glass': '0 8px 24px rgba(15, 23, 42, 0.08)',
+        'coral': '0 10px 30px rgba(253, 121, 121, 0.2)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

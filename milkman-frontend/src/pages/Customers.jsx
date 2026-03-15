@@ -30,56 +30,87 @@ const Customers = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900">Customers</h1>
-          <p className="text-slate-500">Manage your verified delivery members.</p>
+          <h1 className="text-4xl font-black text-[#2A2A2A] tracking-tight">Customers</h1>
+          <p className="text-slate-500/80 font-medium text-lg">Manage and view your verified delivery members.</p>
         </div>
-        <Badge variant="info">Total: {customers.length}</Badge>
+        <Badge variant="glass" className="py-2.5 px-6 shadow-sm border-black/5 text-[#FF8F8F] bg-white font-black text-xs uppercase tracking-wider">
+          Total: {customers.length}
+        </Badge>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Card className="overflow-hidden border-black/[0.03] shadow-[0_10px_25px_rgba(0,0,0,0.05)] rounded-[20px]">
         {loading ? (
-          [...Array(6)].map((_, i) => (
-            <Card key={i} className="h-48 animate-pulse bg-slate-100"></Card>
-          ))
+          <div className="p-12 space-y-4">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-12 bg-slate-50 animate-pulse rounded-xl"></div>
+            ))}
+          </div>
+        ) : customers.length === 0 ? (
+          <div className="p-20 text-center space-y-4">
+            <span className="text-6xl block">👥</span>
+            <h3 className="text-2xl font-black text-slate-800">No customers found</h3>
+            <p className="text-slate-500 font-medium">It looks like there are no customers yet.</p>
+          </div>
         ) : (
-          customers.map((c) => (
-            <Card key={c.id} className="p-6 space-y-4 group">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-brand-primary/10 text-brand-primary rounded-2xl flex items-center justify-center text-xl font-bold">
-                    {(c.username || 'U')[0].toUpperCase()}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-800">{c.username}</h3>
-                    <p className="text-xs text-slate-400">{c.email}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => handleDelete(c.id)}
-                  className="p-2 text-slate-300 hover:text-state-danger transition-colors"
-                >🗑️</button>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm text-slate-600">
-                  <span>📞</span> {c.phone}
-                </div>
-                <div className="flex items-start gap-2 text-sm text-slate-600 line-clamp-2">
-                  <span>📍</span> {c.address}
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-slate-50 flex items-center justify-between">
-                <Badge variant="success">Active Member</Badge>
-                <Link to={`/admin/customers/${c.id}`} className="text-xs font-bold text-brand-primary hover:underline">View History →</Link>
-              </div>
-            </Card>
-          ))
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-slate-50/50 border-b border-black/[0.03]">
+                  <th className="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Customer</th>
+                  <th className="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Contact</th>
+                  <th className="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Location</th>
+                  <th className="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Joined Date</th>
+                  <th className="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.02]">
+                {customers.map((c) => (
+                  <tr key={c.id} className="group hover:bg-[#FFF1CB]/30 transition-colors">
+                    <td className="px-8 py-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 bg-[#C2E2FA] text-[#2A2A2A] rounded-xl flex items-center justify-center font-black shadow-sm">
+                          {(c.username || 'U')[0].toUpperCase()}
+                        </div>
+                        <div>
+                          <p className="font-bold text-[#2A2A2A]">{c.username}</p>
+                          <p className="text-xs text-slate-400 font-medium">{c.email}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-8 py-6">
+                      <p className="text-sm font-bold text-slate-600">{c.phone}</p>
+                    </td>
+                    <td className="px-8 py-6">
+                      <p className="text-sm font-medium text-slate-500 max-w-[200px] truncate">{c.address || 'Not specified'}</p>
+                    </td>
+                    <td className="px-8 py-6">
+                      <p className="text-sm font-bold text-slate-500">
+                        {c.created_at ? new Date(c.created_at).toLocaleDateString() : '---'}
+                      </p>
+                    </td>
+                    <td className="px-8 py-6 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link to={`/admin/customers/${c.id}`} className="p-2 text-slate-400 hover:text-[#B7A3E3] transition-colors">
+                          👁️
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(c.id)}
+                          className="p-2 text-slate-400 hover:text-[#FF8F8F] transition-colors"
+                        >
+                          🗑️
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 };

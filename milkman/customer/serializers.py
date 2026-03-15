@@ -8,5 +8,5 @@ class CustomerSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Customer
-        fields = ["id", "username", "email", "phone"]
-        read_only_fields = ["id", "username", "email"]
+        fields = ["id", "username", "email", "phone", "address", "created_at"]
+        read_only_fields = ["id", "username", "email", "created_at"]

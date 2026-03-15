@@ -8,18 +8,18 @@ const ProductCard = ({ product }) => {
     const { addToCart } = useCart();
 
     return (
-        <div className="advanced-card group relative flex flex-col h-full bg-white z-10">
+        <div className="advanced-card group relative flex flex-col h-full bg-white z-10 border border-pastel-peach rounded-2xl overflow-hidden hover:shadow-coral transition-all duration-500">
             {/* Image Container with Floating Badges */}
             <div className="aspect-[4/3] bg-gradient-to-tr from-slate-50 to-slate-100 relative overflow-hidden flex-shrink-0">
-                {product?.image ? (
-                    <img
-                        src={product.image}
-                        alt={product?.name || "Product"}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out p-6 drop-shadow-md"
-                    />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center text-4xl text-slate-300 bg-slate-50/50">🥛</div>
-                )}
+                <img
+                    src={product?.image || `https://source.unsplash.com/300x300/?${product?.name || 'product'}`}
+                    alt={product?.name || "Product"}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out p-6 drop-shadow-md"
+                    onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://via.placeholder.com/300x300?text=Product+Image';
+                    }}
+                />
 
                 {/* Top Floating Badges */}
                 <div className="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-none z-20">
@@ -52,10 +52,10 @@ const ProductCard = ({ product }) => {
 
                 {/* Product Info */}
                 <div className="space-y-2">
-                    <p className="inline-block text-[10px] font-black text-brand-primary bg-brand-primary/10 px-2.5 py-1 rounded-md uppercase tracking-widest">
+                    <p className="inline-block text-[10px] font-black text-[#FD7979] bg-[#FD7979]/10 px-2.5 py-1 rounded-md uppercase tracking-widest">
                         {product?.category_name || 'General'}
                     </p>
-                    <h3 className="text-xl font-extrabold text-slate-900 leading-tight group-hover:text-brand-primary transition-colors line-clamp-2">
+                    <h3 className="text-xl font-extrabold text-slate-900 leading-tight group-hover:text-[#FD7979] transition-colors line-clamp-2">
                         {product?.name || 'Premium Dairy Product'}
                     </h3>
                     <p className="text-sm text-slate-500 font-medium leading-relaxed line-clamp-2 min-h-[40px]">
@@ -81,8 +81,8 @@ const ProductCard = ({ product }) => {
                         disabled={product?.stock === 0}
                         onClick={() => addToCart(product)}
                         className={`w-12 h-12 flex items-center justify-center rounded-2xl shadow-lg transition-all duration-300 active:scale-90 ${product?.stock > 0
-                                ? 'bg-slate-900 text-white hover:bg-brand-primary hover:shadow-brand-primary/30 group-hover:-translate-y-1'
-                                : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                            ? 'bg-[#FD7979] text-white hover:bg-[#FDACAC] hover:shadow-coral group-hover:-translate-y-1'
+                            : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                             }`}
                     >
                         <span className="text-xl">{product?.stock > 0 ? '➕' : '❌'}</span>

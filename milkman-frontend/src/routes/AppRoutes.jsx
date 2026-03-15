@@ -16,6 +16,7 @@ import Shop from "../pages/Shop";
 import Cart from "../pages/Cart";
 import Profile from "../pages/Profile";
 
+import Register from "../pages/Register";
 import Orders from "../pages/Orders";
 
 /* 🔐 Auth Guard */
@@ -37,6 +38,7 @@ export default function AppRoutes() {
         {/* 🌍 Public Pages */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
         {/* 👤 CUSTOMER ROUTES */}
         <Route

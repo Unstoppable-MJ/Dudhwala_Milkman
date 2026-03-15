@@ -14,13 +14,13 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col sticky top-0 h-screen shadow-xl z-40">
+    <aside className="w-64 bg-[linear-gradient(180deg,#C2E2FA_0%,#B7A3E3_100%)] text-[#2A2A2A] flex flex-col sticky top-0 h-screen shadow-2xl z-40 border-r border-black/5">
       <div className="p-6 flex items-center gap-3">
-        <div className="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold">M</div>
-        <span className="text-xl font-bold text-white tracking-tight">Milkman Admin</span>
+        <div className="w-10 h-10 bg-[#FF8F8F] rounded-xl flex items-center justify-center text-white font-bold shadow-lg">M</div>
+        <span className="text-xl font-black text-[#2A2A2A] tracking-tight">Milkman Admin</span>
       </div>
 
-      <nav className="flex-1 px-4 py-4 space-y-1">
+      <nav className="flex-1 px-4 py-6 space-y-2">
         {menuItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
@@ -28,25 +28,25 @@ const Sidebar = () => {
               key={item.path}
               to={item.path}
               className={twMerge(
-                'flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group',
+                'flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-300 group',
                 isActive
-                  ? 'bg-brand-primary text-white shadow-lg shadow-brand-primary/20'
-                  : 'hover:bg-slate-800 hover:text-white'
+                  ? 'bg-[#FF8F8F] text-white shadow-lg shadow-[#FF8F8F]/30 scale-[1.02]'
+                  : 'hover:bg-white/40 text-[#2A2A2A] hover:translate-x-1'
               )}
             >
-              <span className="text-xl">{item.icon}</span>
-              <span className="font-medium">{item.name}</span>
+              <span className="text-xl group-hover:scale-110 transition-transform">{item.icon}</span>
+              <span className="font-bold">{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-800">
-        <div className="bg-slate-800/50 rounded-2xl p-4">
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Status</p>
+      <div className="p-6">
+        <div className="bg-white/30 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-sm">
+          <p className="text-[10px] font-black text-[#2A2A2A]/50 uppercase tracking-[0.2em] mb-2">Status</p>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span className="text-sm font-medium text-slate-300">System Live</span>
+            <span className="w-2.5 h-2.5 bg-[#2ecc71] rounded-full animate-pulse shadow-[0_0_8px_rgba(46,204,113,0.5)]"></span>
+            <span className="text-sm font-bold text-[#2A2A2A]">System Live</span>
           </div>
         </div>
       </div>

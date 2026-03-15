@@ -36,20 +36,27 @@ const Shop = () => {
   return (
     <div className="min-h-screen pb-24">
       {/* Aesthetic Top Banner */}
-      <div className="bg-slate-900 text-white rounded-[2.5rem] p-10 md:p-16 mb-12 relative overflow-hidden shadow-2xl">
-        {/* Glow Effects */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-primary rounded-full mix-blend-screen filter blur-[100px] opacity-40 animate-pulse"></div>
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-secondary rounded-full mix-blend-screen filter blur-[100px] opacity-30"></div>
+      <div className="relative overflow-hidden rounded-[32px] p-12 md:p-20 mb-16 bg-[linear-gradient(135deg,#FEEAC9_0%,#FFCDC9_40%,#FDACAC_100%)] shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-white/20">
 
-        <div className="relative z-10 max-w-2xl">
-          <Badge variant="glass" className="bg-white/10 border-white/20 text-blue-200 mb-6 py-2">Premium Selection</Badge>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-4 leading-tight">
-            Freshness, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-300">Delivered.</span>
-          </h1>
-          <p className="text-slate-300 text-lg md:text-xl font-medium max-w-lg">
-            Straight from the farm to your door. Explore our handpicked dairy and daily essentials.
-          </p>
+        {/* Background Enhancements */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,255,255,0.35)_0%,transparent_70%)]"></div>
+          <div className="absolute -right-12 -bottom-12 w-80 h-80 bg-[#FDACAC] opacity-10 blur-[80px] rounded-full"></div>
+        </div>
+
+        <div className="relative z-10 max-w-3xl space-y-8">
+          <Badge variant="glass" className="bg-white/50 border-[#FD7979]/20 text-[#FD7979] py-2 px-6 shadow-sm">
+            Premium Selection
+          </Badge>
+          <div className="space-y-4">
+            <h1 className="text-5xl md:text-8xl font-black tracking-tight leading-[0.95]">
+              <span className="text-[#FD7979]">Freshness,</span> <br />
+              <span className="text-[#FDACAC] drop-shadow-sm">Delivered.</span>
+            </h1>
+            <p className="text-slate-700/80 text-xl md:text-2xl font-medium max-w-xl">
+              Straight from the farm to your door. Explore our handpicked dairy and daily essentials.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -59,7 +66,10 @@ const Shop = () => {
           <div className="flex items-center gap-3 w-max">
             <button
               onClick={() => setSelectedCat('All')}
-              className={`pill-btn ${selectedCat === 'All' ? 'pill-active' : 'pill-inactive'}`}
+              className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${selectedCat === 'All'
+                ? 'bg-[#FD7979] text-white shadow-coral active:scale-95'
+                : 'bg-[#FFCDC9] text-slate-700 hover:bg-[#FDACAC] hover:text-white'
+                }`}
             >
               All Products
             </button>
@@ -67,7 +77,10 @@ const Shop = () => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCat(cat.name)}
-                className={`pill-btn ${selectedCat === cat.name ? 'pill-active' : 'pill-inactive'}`}
+                className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${selectedCat === cat.name
+                  ? 'bg-[#FD7979] text-white shadow-coral active:scale-95'
+                  : 'bg-[#FFCDC9] text-slate-700 hover:bg-[#FDACAC] hover:text-white'
+                  }`}
               >
                 {cat.name}
               </button>
