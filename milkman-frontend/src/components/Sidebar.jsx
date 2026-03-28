@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { twMerge } from 'tailwind-merge';
 
+import mjLogo from '../assets/mj_logo.png';
+
 const Sidebar = () => {
   const location = useLocation();
 
@@ -15,9 +17,12 @@ const Sidebar = () => {
 
   return (
     <aside className="w-64 bg-[linear-gradient(180deg,#C2E2FA_0%,#B7A3E3_100%)] text-[#2A2A2A] flex flex-col sticky top-0 h-screen shadow-2xl z-40 border-r border-black/5">
-      <div className="p-6 flex items-center gap-3">
-        <div className="w-10 h-10 bg-[#FF8F8F] rounded-xl flex items-center justify-center text-white font-bold shadow-lg">M</div>
-        <span className="text-xl font-black text-[#2A2A2A] tracking-tight">Milkman Admin</span>
+      <div className="p-6 flex items-center gap-3 group">
+        <div className="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white font-black shadow-lg transform group-hover:scale-110 transition-transform">MJ</div>
+        <div className="flex flex-col">
+          <span className="text-xl font-black text-[#2A2A2A] tracking-tighter">MJ Admin</span>
+          <img src={mjLogo} alt="MJ Logo" className="h-6 w-auto object-contain mt-1" />
+        </div>
       </div>
 
       <nav className="flex-1 px-4 py-6 space-y-2">
