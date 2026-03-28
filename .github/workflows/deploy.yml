@@ -1,0 +1,55 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Executing remote ssh commands using ssh key
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ${{ secrets.REMOTE_TARGET }}
+            
+            echo "Pulling latest changes..."
+            git pull origin main
+            
+            # --- Frontend Deployment ---
+            echo "Deploying frontend..."
+            cd milkman-frontend
+            npm install
+            npm run build
+            cd ..
+            
+            # --- Backend Deployment ---
+            echo "Deploying backend..."
+            cd milkman
+            # If you use a virtual environment, activate it here
+            # source venv/bin/activate
+            
+            # Install dependencies (assuming requirements.txt exists)
+            if [ -f "requirements.txt" ]; then
+              pip install -r requirements.txt
+            fi
+            
+            python manage.py migrate
+            python manage.py collectstatic --noinput
+            cd ..
+            
+            # --- Restart Services ---
+            echo "Restarting services..."
+            # Replace 'milkman' with your actual service names
+            # sudo systemctl restart gunicorn
+            # sudo systemctl restart nginx
+            
+            echo "Deployment successful!"
